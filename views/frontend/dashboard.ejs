@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<%- include('./layouts/header') %>
+
+
+    <body>
+        <!-- banner-body -->
+        <div class="banner-body page">
+            <div class="container">
+
+                <!-- header -->
+                <div class="header">
+                    <%- include('./layouts/navbar') %>
+
+                        <!-- search-scripts -->
+                        <script src="/frontend/js/classie.js"></script>
+                        <script src="/frontend/js/uisearch.js"></script>
+                        <script>
+                            new UISearch(document.getElementById('sb-search'));
+                        </script>
+                        <!-- //search-scripts -->
+                </div>
+                <!-- //header -->
+
+                <!-- pages -->
+                <div class="container pages">
+                    <div class="blog">
+                        <div class="blog-left">
+                            <% for(blog of blogs) { %>
+                                <!-- <div> -->
+                                <% if (user && blog.userId && blog.userId.toString() === user._id.toString()) { %>
+                                    <div class="blog-left-grid">
+                                        <div class="blog-left-grid-left">
+                                            <h3><a href="#">
+                                                    <%= blog.title %>
+                                                </a></h3>
+                                            <p>by <span>
+                                                    <%= blog.userName %>
+                                                </span> <span>| <%= blog.approvedAt ? blog.approvedAt.toLocaleString()
+                                                        : '' %> |</span>
+                                                <span>Sint</span>
+                                            </p>
+                                            <h4>
+                                                <%= blog.subtitle %>
+                                            </h4>
+                                        </div>
+
+                                        <div class="clearfix"> </div>
+                                        <a href="/single"><img src="<%= blog.image %>" alt=" "
+                                                class="img-responsive" /></a>
+                                        <p class="para">
+                                            <%= blog.content %>
+                                        </p>
+                                        <div>
+
+                                            <a href="/blogs/edit/<%= blog._id %>" class="btn btn-warning">Edit</a>
+
+                                        </div>
+                                        <br>
+                                    </div>
+                                    <% } %>
+
+                                        <% } %>
+
+                                      
+                        </div>
+                        <!-- //pages -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- footer -->
+        <%- include('./layouts/footer') %>
+    </body>
+
+</html>
+
+
+
